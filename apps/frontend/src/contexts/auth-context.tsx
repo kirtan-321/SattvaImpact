@@ -69,9 +69,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [mutate]);
 
   const login = useCallback(async (callbackUrl = "/dashboard") => {
-    // NextAuth requires callbackUrl to be a page; redirect to sync-backend from that page
-    const callbackPageUrl = `/auth/callback?then=${encodeURIComponent(callbackUrl)}`;
-    await signIn("google", { callbackUrl: callbackPageUrl });
+    // After Google OAuth, NextAuth redirects to callbackUrl.
+    // We point it directly at our /api/sync-backend route which exchanges
+    // the id_token for backend session cookies, then redirects to callbackUrl.
+    const syncUrl = `/api/sync-backend?then=${encodeURIComponent(callbackUrl)}`;
+    await signIn("google", { callbackUrl: syncUrl });
   }, []);
 
   const logout = useCallback(async () => {

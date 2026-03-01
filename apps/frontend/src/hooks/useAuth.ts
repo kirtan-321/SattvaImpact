@@ -1,0 +1,25 @@
+"use client";
+
+import { useSession, signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
+
+export function useAuth() {
+  const { data: session, status } = useSession();
+  const router = useRouter();
+
+  const logout = async () => {
+    await fetch("/api/auth/logout-proxy", {
+      method: "POST",
+      credentials: "include",
+    });
+    await signOut({ redirect: false });
+    router.push("/login");
+  };
+
+  return {
+    user: session?.user,
+    isLoading: status === "loading",
+    isAuthenticated: status === "authenticated",
+    logout,
+  };
+}
