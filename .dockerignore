@@ -1,0 +1,30 @@
+# Dependencies and build outputs
+node_modules
+**/node_modules
+.next
+**/.next
+**/dist
+**/out
+.turbo
+
+# Env and secrets (use docker-compose env instead)
+.env
+.env.*
+!.env.example
+
+# Git and IDE
+.git
+.gitignore
+.cursor
+.vscode
+*.md
+!README.md
+
+# Tests and misc
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/__tests__
+**/coverage
+*.log
+.DS_Store
